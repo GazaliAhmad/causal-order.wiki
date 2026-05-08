@@ -1,51 +1,41 @@
-# causal-order Wiki
+`causal-order` is an event integrity library for distributed systems.
 
-`causal-order` is a library for reconstructing distributed event timelines without pretending the system knows more than it does.
+It is designed for situations where events come from multiple services, devices, workers, regions, or replicas, and where ordinary wall-clock timestamps are not enough to tell a trustworthy story.
 
-This wiki is the conceptual layer of the project.
-It explains the mental model behind the library, why the problem is harder than ordinary timestamp sorting, and how `causal-order` tries to stay honest without becoming unusable.
+## What It Does
 
-If the README is the quick path, this wiki is the deeper explanation.
+At a high level, the library helps a developer:
 
-## Start Here
+* validate event metadata
+* order what can be ordered
+* preserve concurrency only when it can be justified honestly
+* flag anomalies and suspicious records
+* preserve the difference between strong evidence and weak inference
 
-If you are new to the project, read these pages first:
+## What It Is Not
 
-1. [What This Library Is](What-This-Library-Is)
-2. [The Problem With Distributed Timelines](The-Problem-With-Distributed-Timelines)
-3. [Confidence Levels](Confidence-Levels)
-4. [Concurrent vs Unknown](Concurrent-vs-Unknown)
+It is not:
 
-## Conceptual Pages
+* a general date-time library
+* a tracing platform
+* a database
+* a queue
+* a generic distributed systems framework
 
-* [What This Library Is](What-This-Library-Is)
-* [The Problem With Distributed Timelines](The-Problem-With-Distributed-Timelines)
-* [Why Timestamp Sorting Fails](Why-Timestamp-Sorting-Fails)
-* [Confidence Levels](Confidence-Levels)
-* [Concurrent vs Unknown](Concurrent-vs-Unknown)
-* [Streaming Finality](Streaming-Finality)
-* [Realistic Workloads](Realistic-Workloads)
-* [Design Philosophy](Design-Philosophy)
-* [When to Use causal-order](When-to-Use-causal-order)
+It is also not a promise that every event set can be fully ordered.
 
-## The Core Idea
+That is one of the central ideas of the project:
+some timelines should not be flattened into a fake single sequence just because a system wants a neat answer.
 
-The library does not try to make distributed event order magically certain.
-It tries to answer a more honest question:
+## Why It Exists
 
-> What can be ordered safely, what is only inferred, what can be justified as concurrent, and what should remain unknown?
+Many systems still do something like this:
 
-That means the value of the library is not just:
+1. collect events from different places
+2. sort them by timestamp
+3. treat the result as a reliable timeline
 
-* sorting events
+That often produces a clean-looking answer.
+But in distributed systems, clean-looking answers are often wrong.
 
-It is also:
-
-* showing when order is justified
-* showing when order is only derived
-* refusing to flatten concurrency into fake sequence
-* making suspicious or weak metadata visible
-
-## Project Standard
-
-`causal-order` should feel easy to use at the surface, but difficult to misuse into false certainty.
+`causal-order` exists to make that uncertainty visible instead of hiding it.
