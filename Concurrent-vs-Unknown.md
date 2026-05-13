@@ -1,5 +1,3 @@
-# Concurrent vs Unknown
-
 Two of the most important concepts in `causal-order` are `concurrent` and `unknown`.
 
 They are not the same thing.
