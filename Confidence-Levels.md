@@ -1,3 +1,5 @@
+# Confidence Levels
+
 One of the most important ideas in `causal-order` is that not all ordering claims are equally strong.
 
 The library uses confidence levels to preserve that distinction.
