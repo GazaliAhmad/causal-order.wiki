@@ -1,5 +1,3 @@
-# Streaming Recovery and Resync
-
 Streaming recovery and resync is the point where distributed timelines stop being a neat batch problem and become an operational one.
 
 This is not only about unusual outages.
