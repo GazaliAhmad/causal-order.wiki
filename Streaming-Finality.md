@@ -1,5 +1,3 @@
-# Streaming Finality
-
 Streaming systems create a different kind of problem from bounded event batches.
 
 This is not only about outage recovery.
