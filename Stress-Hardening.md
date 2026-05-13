@@ -1,5 +1,3 @@
-# Stress Hardening
-
 Stress hardening exists to answer a different question from small semantic fixtures.
 
 Small fixtures tell you whether the logic is correct on readable examples.
