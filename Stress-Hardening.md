@@ -1,91 +1,54 @@
-`causal-order` should not only look correct on small examples.
-It should stay honest when the input is large, corrupted, and operationally messy.
+# Stress Hardening
 
-That is the purpose of the `0.2.2` stress-hardening work.
+Stress hardening exists to answer a different question from small semantic fixtures.
 
-## Why This Matters
+Small fixtures tell you whether the logic is correct on readable examples.
+Stress hardening tells you whether that same logic stays honest when the input becomes large, corrupted, and operationally messy.
 
-Small scenario fixtures answer questions like:
+## Why It Matters
 
-* does replay corruption remain visible?
-* does weak cross-node evidence stay `unknown`?
-* does same-node sequence outrank misleading ingestion order?
+Without stress work, a library can look correct while still hiding problems such as:
 
-Those are necessary semantic checks.
-But they do not tell us what happens when the same failure shape is repeated across a large batch.
+* anomaly-heavy performance cliffs
+* pathological allocation behavior
+* large-batch failure modes that never appear on tiny fixtures
 
-Stress hardening exists to answer:
+For `causal-order`, the point of stress hardening is not abstract number chasing.
+It is to pressure-test realistic failure shapes at a size where implementation weaknesses become visible.
 
-* does the semantic model still hold under `150k` corrupted events?
-* do anomaly-heavy workloads expose hidden performance cliffs?
-* does the implementation remain usable when corruption is dense rather than rare?
+## The Conceptual Rule
 
-## Current Workload Posture
+The important distinction is:
 
-The project now uses two practical workload bands:
+* benchmark numbers by themselves are not the product story
+* semantic honesty under ugly data is the product story
 
-* `100k` is the routine credible batch band
-* `150k` is the corrupted-dataset stress band for hardening and visibility
+That is why the project treats corrupted-dataset stress work as credibility work, not just speed work.
 
-This is deliberate.
+In practice, that means the stress suite should help answer questions like:
 
-The point is not to chase the largest abstract number.
-The point is to pressure-test the kinds of ugly slices a real team might actually need to inspect together.
+* does weak evidence still remain weak under pressure?
+* do anomalies stay visible instead of being flattened away?
+* does the implementation remain usable when corruption is dense?
 
-## Current Stress Matrix
+## Why The `150k` Band Matters
 
-The current `150k` stress profiles cover:
+The `150k` stress band is best understood as a hardening envelope, not a bragging number.
 
-* duplicate explosion density
-* inversion chain density
-* malformed-event ratios
-* sparse-causality graphs
-* massive same-timestamp clusters
-* replay storms
-* cyclic dependency attempts
-* sequence conflicts
+It is meant to represent a believable operational slice such as:
 
-These are concentrated versions of the same failure shapes already described in the scenario and case-study materials.
+* a central server outage lasting several hours
+* many nodes continuing locally
+* a large delayed backlog arriving for reconciliation later
 
-## What This Work Proved
+So the scale matters because it makes the corruption patterns operationally meaningful, not because the project is trying to claim unlimited in-memory scale.
 
-The stress work was worthwhile for two reasons:
+## Where To Go Next
 
-* it confirmed that the package semantics still hold under corrupted large-batch pressure
-* it exposed a real implementation bottleneck in the ordering queue path that small fixtures did not make obvious
+For the canonical operational guide, profile shapes, commands, and benchmark interpretation, see:
 
-That means the stress suite improved more than benchmark numbers.
-It improved the credibility of the package story.
+* [Stress Hardening guide](../guides/stress-hardening.md)
 
-The project can now say not only:
+For the workload-shaping discussion around `100k`, `150k`, and when streaming becomes the more honest model, see:
 
-```txt
-our examples look right
-```
-
-but also:
-
-```txt
-our semantics still hold when the data gets ugly at scale
-```
-
-## What This Is Not
-
-This is not a claim that every caller should sort giant in-memory batches by default.
-
-For truly large or unbounded workloads, the more honest model is often:
-
-* streaming
-* batching
-* partitioning
-
-That is why `orderEventStream()` remains important.
-
-## The Main Lesson
-
-The key lesson from this work is simple:
-
-* targeted corrupted-dataset pressure is valuable
-* open-ended number chasing is not
-
-The stress suite matters because it is tied to specific operational corruption shapes, not because it uses a bigger number for its own sake.
+* [Realistic Workloads](Realistic-Workloads)
