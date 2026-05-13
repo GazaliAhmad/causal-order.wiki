@@ -1,3 +1,5 @@
+# Design Philosophy
+
 `causal-order` is guided by a simple product standard:
 
 > Be easy to use at the surface, but hard to misuse into false certainty.
