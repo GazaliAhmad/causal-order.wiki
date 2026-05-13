@@ -1,5 +1,3 @@
-# Realistic Workloads
-
 There is no end to abstract number-chasing in distributed systems.
 If a project says it handles `1M` events, someone will ask why not `10M`.
 
