@@ -1,5 +1,3 @@
-# causal-order Wiki
-
 `causal-order` is a library for reconstructing distributed event timelines without pretending the system knows more than it does, even when the deployment cannot rely on a globally synchronized clock.
 
 This wiki is the conceptual layer of the project.
