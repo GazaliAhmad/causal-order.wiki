@@ -7,7 +7,7 @@ For the practical, repository-coupled layer with operational walkthroughs, deplo
 
 If the README is the quick path, this wiki is the deeper explanation.
 
-For a more up-to-date wiki, see:
+For the more up-to-date hosted wiki, see:
 
 [https://causal-order.gazali.one/wiki/](https://causal-order.gazali.one/wiki/)
 
