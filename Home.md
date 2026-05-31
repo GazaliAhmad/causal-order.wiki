@@ -19,4 +19,4 @@ It helps when timestamp order alone is not enough to explain what happened.
 
 Website:
 
-* [https://causal-order.gazali.one](https://causal-order.gazali.one)
+* [Online Wiki](https://causal-order.gazali.one/wiki/)
