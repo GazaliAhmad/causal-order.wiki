@@ -1,65 +1,22 @@
-`causal-order` is a library for reconstructing distributed event timelines without pretending the system knows more than it does, even when the deployment cannot rely on a globally synchronized clock.
+<table border="0" cellpadding="0" cellspacing="0" style="border:none; border-collapse:collapse; margin-bottom:10px;">
+  <tr style="border:none;">
+    <td style="border:none; padding-right:8px;"><a href="https://github.com/GazaliAhmad/causal-order/actions"><img src="https://img.shields.io/github/actions/workflow/status/GazaliAhmad/causal-order/ci.yml?branch=main&style=flat-square&label=CI&color=blue&badgev=20260529" alt="CI Status"></a></td>
+    <td style="border:none; padding-right:8px;"><a href="https://github.com/GazaliAhmad/causal-order"><img src="https://img.shields.io/badge/Dependencies-0%20%2F%20Zero-black?style=flat-square" alt="Zero Dependencies Unified"></a></td>
+    <td style="border:none; padding-right:8px;"><a href="https://www.npmjs.com/package/causal-order"><img src="./website/public/package-footprint-badge.svg" alt="Package Footprint"></a></td>
+    <td style="border:none; padding-right:8px;"><a href="https://github.com/GazaliAhmad/causal-order"><img src="https://img.shields.io/badge/Node.js-v24%20LTS%20Ready-green?style=flat-square" alt="Node Runtime"></a></td>
+    <td style="border:none; padding:0;"><a href="https://github.com/GazaliAhmad/causal-order"><img src="https://img.shields.io/badge/150k%20Stress%20Profile-Passed%20%E2%9C%93-orange?style=flat-square" alt="Stress Profile"></a></td>
+  </tr>
+</table>
 
-This wiki is the conceptual layer of the project.
-It explains the mental model behind the library, why the problem is harder than ordinary timestamp sorting, and how `causal-order` tries to stay honest without becoming unusable.
+![causal-order banner](https://causal-order.gazali.one/readme-banner.svg)
 
-For the practical, repository-coupled layer with operational walkthroughs, deployment patterns, and implementation-shaped usage guides, see `/guides`.
+An event integrity library for distributed systems that still use clocks, but cannot rely on one globally synchronized clock as the truth model.
 
-If the README is the quick path, this wiki is the deeper explanation.
+`causal-order` helps developers design and run event processing, replay, and recovery flows without assuming the system has one perfect global time source.
 
-For the more up-to-date hosted wiki, see:
+It does not replace clocks or timestamps.
+It helps when timestamp order alone is not enough to explain what happened.
 
-[https://causal-order.gazali.one/wiki/](https://causal-order.gazali.one/wiki/)
+Website:
 
-## Start Here
-
-If you are new to the project, read these pages first:
-
-1. [What This Library Is](What-This-Library-Is)
-2. [The Problem With Distributed Timelines](The-Problem-With-Distributed-Timelines)
-3. [Confidence Levels](Confidence-Levels)
-4. [Concurrent vs Unknown](Concurrent-vs-Unknown)
-5. [Streaming Finality](Streaming-Finality)
-6. [Streaming Recovery and Resync](Streaming-Recovery-and-Resync)
-
-## Conceptual Pages
-
-* [What This Library Is](What-This-Library-Is)
-* [The Problem With Distributed Timelines](The-Problem-With-Distributed-Timelines)
-* [Why Timestamp Sorting Fails](Why-Timestamp-Sorting-Fails)
-* [Confidence Levels](Confidence-Levels)
-* [Concurrent vs Unknown](Concurrent-vs-Unknown)
-* [Streaming Finality](Streaming-Finality)
-* [Streaming Recovery and Resync](Streaming-Recovery-and-Resync)
-* [Realistic Workloads](Realistic-Workloads)
-* [Operational Fuzzing](Operational-Fuzzing)
-* [Stress Hardening](Stress-Hardening)
-* [Design Philosophy](Design-Philosophy)
-* [When to Use causal-order](When-to-Use-causal-order)
-
-## The Core Idea
-
-The library does not try to make distributed event order magically certain.
-It tries to answer a more honest question:
-
-> What can be ordered safely, what is only inferred, what can be justified as concurrent, and what should remain unknown?
-
-That means the value of the library is not just:
-
-* sorting events
-
-It is also:
-
-* showing when order is justified
-* showing when order is only derived
-* refusing to flatten concurrency into fake sequence
-* making suspicious or weak metadata visible
-
-In the current `0.3.x` release line, that also includes an explicit streaming model for day-to-day live processing, delayed reconnect, and resync flows.
-
-So the project is not only about explaining distributed timelines after the fact.
-It is about giving real systems an event-integrity model designed to work without treating global clock sync as the source of truth.
-
-## Project Standard
-
-`causal-order` should feel easy to use at the surface, but difficult to misuse into false certainty.
+* [https://causal-order.gazali.one](https://causal-order.gazali.one)
